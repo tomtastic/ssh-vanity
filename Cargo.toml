@@ -1,0 +1,28 @@
+[package]
+name = "vanity-ssh"
+version = "0.1.0"
+edition = "2021"
+
+[[bin]]
+name = "vanity-ssh"
+path = "src/main.rs"
+
+[dependencies]
+# RSA key generation
+rsa = "0.9"
+# Signed big integers (for mod_inverse)
+num-bigint = "0.4"
+num-traits = "0.2"
+# ED25519 key generation
+ed25519-dalek = { version = "2", features = ["rand_core"] }
+# Random number generation
+rand = "0.8"
+# Base64 encoding (for OpenSSH public key format)
+base64 = "0.21"
+# SHA-256 for fingerprints
+sha2 = "0.10"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
